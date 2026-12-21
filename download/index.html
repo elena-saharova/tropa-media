@@ -78,8 +78,8 @@ font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transf
 
 @media (max-width: 640px) {
   :root { --m: 16px; --col: calc(100vw - 32px); --b: 7.9vw; --s: 14px; }
-  .wrap { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; height: auto; gap: 28px; } .side { --w: 100%; } .two { --g: .45em; grid-template-columns: 1fr; gap: 26px; } .lead { text-wrap: balance; } .fine { line-height: 1.35; } .fine { font-size: 12px; }
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: var(--m); text-align: center; }
+  .side { display: contents; --w: 100%; } .side > .mail, .side > .fine { order: 1; } /* контакты и копирайт — после журнала и героев */ .feed { padding-top: 20px; } figure:last-child { margin-bottom: 0; } .two { --g: .45em; grid-template-columns: 1fr; gap: 26px; } .lead { text-wrap: balance; } .fine { line-height: 1.35; } .fine { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
