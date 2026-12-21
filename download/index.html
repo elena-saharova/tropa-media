@@ -47,7 +47,7 @@ h1.xl { width: var(--w); }
 figure { margin-bottom: calc(2.4 * var(--s)); scroll-margin-top: var(--m); }
 figcaption { margin-top: .7em; text-align: center; min-height: 3.5em; } figcaption b { font-weight: 600; }
 .panel { position: relative; height: var(--P); background: #000; overflow: hidden; display: grid; place-items: center; }
-.mag { background: #9da1a6; }
+.mag { background: #e2e2e2; }
 .pile { cursor: pointer; }
 .pile img { position: absolute; left: 50%; top: 50%; height: 76%; width: auto; aspect-ratio: 170 / 240; margin: 0; visibility: hidden; transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)); }
 .pile img.on { visibility: visible; }
@@ -55,7 +55,6 @@ figcaption { margin-top: .7em; text-align: center; min-height: 3.5em; } figcapti
 .stage.drag { cursor: grabbing; }
 
 /* журнал */
-.shadow { position: absolute; left: 50%; bottom: calc(var(--H) * -.045); width: calc(var(--W) * 1.1); height: calc(var(--H) * .05); translate: -50% 0; background: radial-gradient(closest-side, rgba(17,17,17,.26), rgba(17,17,17,0)); }
 .book { position: absolute; inset: 0; transform-style: preserve-3d; }
 .book > * { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
 .front, .back { width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); background: var(--olive) center / 100% 100%; }
@@ -107,7 +106,6 @@ font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transf
 <figure>
   <div class="panel mag">
   <div class="stage" id="stage" role="img" aria-label="Журнал Tropa, Issue 01. Можно покрутить">
-    <div class="shadow" id="shadow"></div>
     <div class="book" id="book">
       <div class="front"></div><div class="back"></div>
       <div class="spine"><svg class="sp-logo" viewBox="0 0 777 123" aria-hidden="true"><use href="#logo"/></svg><span class="sp-mid"><b>(</b>Журнал о тех, кто уехал<b>)</b></span><span class="sp-iss">Issue 01</span><span class="sp-num">01<br>2026</span></div>
@@ -143,7 +141,7 @@ font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transf
 <script>
 { // журнал: постоит обложкой, сделает плавный оборот; можно крутить мышкой или пальцем
   const $ = s => document.querySelector(s);
-  const stage = $('#stage'), book = $('#book'), shadow = $('#shadow');
+  const stage = $('#stage'), book = $('#book');
   const face = { front: $('.front'), back: $('.back'), edge: $('.edge'), spine: $('.spine') };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cols = '#524f2c #fbfaf7 #efede7 #fbfaf7 #161616 #fbfaf7 #efede7 #fbfaf7 #9db4cf #fbfaf7 #efede7 #342521 #fbfaf7 #efede7 #fbfaf7 #b9722b #fbfaf7 #efede7 #fbfaf7 #161616'.split(' ');
@@ -157,7 +155,6 @@ font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transf
     book.style.transform = `rotateY(${angle}deg)`;
     face.front.style.filter = lit(s, c); face.back.style.filter = lit(-s, -c);
     face.edge.style.filter = lit(c, -s); face.spine.style.filter = lit(-c, s);
-    shadow.style.scale = `${(.25 + .75 * Math.abs(c)).toFixed(3)} 1`;
   }
   const go = (to, ms, ease) => { spin = { from: angle, to, ms, ease, t0: performance.now() }; };
   function frame(t) {
