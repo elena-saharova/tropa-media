@@ -34,7 +34,7 @@ a { color: inherit; text-decoration: none; } a:hover { text-decoration: underlin
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .wrap { display: grid; grid-template-columns: minmax(0, 1fr) var(--col); gap: var(--m); padding: 0 var(--m); }
 .side { position: sticky; top: 0; height: 100svh; padding: var(--m) 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; --w: min(100%, calc(var(--b) * 14.7)); }
-h1.xl { width: var(--w); }
+h1.xl { width: var(--w); } h1 span { display: block; }
 .xl { font: 600 var(--b)/.94 var(--sans); letter-spacing: -.05em; text-wrap: balance; }
 .xl a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; text-decoration-skip-ink: none; white-space: nowrap; } .xl a:hover { text-decoration: none; }
 .xl svg { height: .7em; width: auto; fill: currentColor; vertical-align: -.06em; }
@@ -79,7 +79,8 @@ font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transf
 @media (max-width: 640px) {
   :root { --m: 16px; --col: calc(100vw - 32px); --b: 7.9vw; --s: 14px; }
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: var(--m); text-align: center; }
-  .side { display: contents; --w: 100%; } .side > .mail, .side > .fine { order: 1; } /* контакты и копирайт — после журнала и героев */ .feed { padding-top: 20px; } figure:last-child { margin-bottom: 0; } .two { --g: .45em; grid-template-columns: 1fr; gap: 26px; } .lead { text-wrap: balance; } .fine { line-height: 1.35; } .fine { font-size: 12px; }
+  h1 br + span { margin-top: .55em; }
+  .side { display: contents; --w: 100%; } .side > .mail, .side > .fine { order: 1; } /* контакты и копирайт — после журнала и героев */ .feed { padding-top: 20px; } figure:last-child { margin-bottom: 92px; } .two { --g: .45em; grid-template-columns: 1fr; gap: 26px; } .lead { text-wrap: balance; } .fine { line-height: 1.35; } .fine { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -92,7 +93,7 @@ font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transf
 <path d="M68.743 96.8052C66.2737 96.8052 63.8463 96.7634 61.4607 96.6797C59.0751 96.596 56.7732 96.4704 54.555 96.303C50.0767 95.9682 45.9333 95.3613 42.1247 94.4824C38.3161 93.6454 34.8633 92.4526 31.7662 90.904C28.7109 89.3136 26.0742 87.3047 23.856 84.8772C21.6797 82.4079 20.0056 79.4364 18.8337 75.9626C17.6618 72.4888 17.0759 68.3663 17.0759 63.5951L17.0759 36.9141H0L0 31.0128C7.57533 31.0128 14.8786 30.385 21.9099 29.1295C28.983 27.8739 35.3864 25.9905 41.1203 23.4794C46.9796 20.9263 51.8136 17.7037 55.6222 13.8114C59.4308 9.87723 61.7118 5.27344 62.4651 0L75.7743 0V28.2506L115.137 28.2506V36.9141L75.7743 36.9141V56.5011C75.7743 62.2349 76.0254 67.1108 76.5276 71.1286C77.0299 75.1046 77.9297 78.3273 79.2271 80.7966C81.7383 85.5678 86.5095 87.9534 93.5407 87.9534C97.3912 87.9534 101.032 87.4302 104.464 86.3839C107.896 85.3376 110.7 83.517 112.877 80.9221C115.053 78.3273 116.141 74.728 116.141 70.1242H123.737C123.737 74.5187 122.942 78.3482 121.352 81.6127C119.761 84.8772 116.957 87.6395 112.939 89.8996C110.219 91.4062 106.85 92.6618 102.832 93.6663C98.7723 94.7126 93.9174 95.4869 88.2673 95.9891C82.659 96.5332 76.1509 96.8052 68.743 96.8052Z"/></symbol></svg>
 <div class="wrap">
 <header class="side">
-  <h1 class="xl"><svg viewBox="0 0 777 123" role="img" aria-label="Tropa"><use href="#logo"/></svg><br>Журнал о&nbsp;тех, кто уехал.<br>Первый выпуск о&nbsp;том, что такое российская культура дизайна.</h1>
+  <h1 class="xl"><svg viewBox="0 0 777 123" role="img" aria-label="Tropa"><use href="#logo"/></svg><br><span>Журнал о&nbsp;тех, кто уехал.</span><span>Первый выпуск о&nbsp;том, что такое российская культура дизайна.</span></h1>
   <div class="two">
     <p><span>Герои</span><span><a href="#h1">Свят Вишняков</a></span><span><a href="#h2">Таня Егошина</a></span><span><a href="#h3">Паша Рипли</a></span><span><a href="#h4">Наташа Климчук</a></span><span><a href="#h5">Виталик Рынский</a></span></p>
     <p><span>Главный редактор<br><a href="https://eessoo.co/">Елена Сахарова</a></span><span>Редактор выпуска<br><a href="https://t.me/copyraptor">Наташа Данилина</a></span><span>Художник обложки<br><a href="https://www.idesignawards.com/">Кристина Разумова</a></span></p>
