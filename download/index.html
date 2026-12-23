@@ -2,208 +2,23 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://tropa.media/download/">
 <title>Tropa — журнал о тех, кто уехал</title>
 <meta name="description" content="Первый выпуск журнала Tropa. Российская культура дизайна: input/output. Пять разговоров с дизайнерами, художниками и продюсерами. Можно скачать бесплатно.">
+<link rel="canonical" href="https://tropa.media/">
 <meta property="og:title" content="Tropa — журнал о тех, кто уехал">
 <meta property="og:description" content="Первый выпуск. Российская культура дизайна: input/output. Можно скачать бесплатно.">
-<meta property="og:url" content="https://tropa.media/download/">
+<meta property="og:url" content="https://tropa.media/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tropa.media/download/og.jpg?v=2">
+<meta property="og:image" content="https://tropa.media/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Иллюстрация Кристины Разумовой и логотип Tropa">
 <meta property="og:site_name" content="Tropa">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tropa.media/download/og.jpg?v=2">
+<meta name="twitter:image" content="https://tropa.media/og.jpg?v=2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* третий вариант: слева плотный крупный набор, справа лента полос журнала */
-:root { color-scheme: light; --ink: #111; --olive: #524f2c; --sans: Inter, "Helvetica Neue", Arial, sans-serif;
-  --m: max(14px, 1.3vw); --col: min(calc((100vw - 3 * var(--m)) / 2), calc(.8 * (100svh - var(--m) - 2.6 * var(--s)))); --b: min(3.2vw, 5.3svh); --s: max(11.5px, min(1.08vw, 1.72svh));
-  --P: calc(var(--col) * 1.25); --H: calc(var(--P) * .76); --W: calc(var(--H) * 170 / 240); --T: calc(var(--W) * 10 / 170); }
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 var(--s)/1.14 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-h1, p, figure { margin: 0; font: inherit; }
-a { color: inherit; text-decoration: none; } a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-.wrap { display: grid; grid-template-columns: minmax(0, 1fr) var(--col); gap: var(--m); padding: 0 var(--m); }
-.side { position: sticky; top: 0; height: 100svh; padding: var(--m) 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; --w: min(100%, calc(var(--b) * 14.7)); }
-h1.xl { width: var(--w); } h1 span { display: block; }
-.xl { font: 600 var(--b)/.94 var(--sans); letter-spacing: -.05em; text-wrap: balance; }
-.xl a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; text-decoration-skip-ink: none; white-space: nowrap; } .xl a:hover { text-decoration: none; }
-.xl svg { height: .7em; width: auto; fill: currentColor; vertical-align: -.06em; }
-.two { --g: .32em; width: 100%; display: grid; grid-template-columns: 10em 10em; justify-content: center; gap: 0 min(9.5em, 100% - 20em); }
-.two span { display: block; } .two span + span { margin-top: var(--g); } .two p + p span + span { margin-top: calc(var(--g) * 2.5); }
-.mail a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; } .mail a:hover { text-decoration: none; }
-.lead { width: var(--w); text-wrap: pretty; } .mail { text-wrap: balance; }
-.fine { font-size: max(10px, .8em); text-wrap: balance; }
-.foot { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 1.6); }
-.feed { padding: var(--m) 0 0; }
-figure { margin-bottom: calc(2.4 * var(--s)); scroll-margin-top: var(--m); }
-figcaption { margin-top: .7em; text-align: center; min-height: 3.5em; } figcaption b { font-weight: 600; }
-.panel { position: relative; height: var(--P); background: #000; overflow: hidden; display: grid; place-items: center; }
-.mag { background: #e2e2e2; }
-.pile { cursor: pointer; }
-.pile img { position: absolute; left: 50%; top: 50%; height: 76%; width: auto; aspect-ratio: 170 / 240; margin: 0; visibility: hidden; transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)); }
-.pile img.on { visibility: visible; }
-.stage { position: relative; width: var(--W); height: var(--H); perspective: calc(var(--H) * 4); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.stage.drag { cursor: grabbing; }
-
-/* журнал */
-.book { position: absolute; inset: 0; transform-style: preserve-3d; }
-.book > * { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
-.front, .back { width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); background: var(--olive) center / 100% 100%; }
-.front { background-image: url(cover.jpg?v=1221c); transform: translateZ(calc(var(--T) / 2)); }
-.front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.1), rgba(0,0,0,.02) 1.6%, rgba(0,0,0,.09) 3.6%, rgba(255,255,255,.035) 4.6%, transparent 7.5%); }
-.back { background-color: #161616; background-image: url(back.jpg?v=1221); transform: rotateY(180deg) translateZ(calc(var(--T) / 2)); }
-.spine, .edge { width: var(--T); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--T) / -2); }
-.spine { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); background: #f7f6f2; color: #111; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
-.spine > * { position: absolute; left: 50%; }
-.spine .sp-logo { top: 3.5%; width: calc(var(--H) * .17); height: auto; fill: #111; transform-origin: 0 0; transform: rotate(90deg) translateY(-50%); }
-.spine .sp-mid, .spine .sp-iss { writing-mode: vertical-rl; transform: translateX(-50%); white-space: nowrap;
-font: 600 calc(var(--T) * .36)/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
-.spine .sp-mid { top: 50%; transform: translate(-50%, -50%); }
-.spine .sp-mid b { display: inline-block; font-weight: 400; font-size: 1.9em; line-height: .5; transform: translateY(.06em); }
-.spine .sp-mid b:first-child { margin-bottom: .5em; } .spine .sp-mid b:last-child { margin-top: .5em; }
-.spine .sp-iss { top: 84%; }
-.spine .sp-num { bottom: 2.6%; transform: translateX(-50%); font: 500 calc(var(--T) * .28)/1.15 var(--sans); text-align: center; letter-spacing: 0; }
-.edge { transform: rotateY(90deg) translateZ(calc(var(--W) / 2)); }
-
-
-
-@media (max-width: 640px) {
-  :root { --m: 16px; --col: calc(100vw - 32px); --b: 7.9vw; --s: 14px; }
-  .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: var(--m); text-align: center; }
-  h1 br + span { margin-top: .55em; }
-  .side { display: contents; --w: 100%; } .foot { display: contents; } .foot > * { order: 1; } /* контакты и копирайт — после журнала и героев */ .feed { padding-top: 20px; } figure:last-child { margin-bottom: 92px; } .two { --g: .45em; grid-template-columns: 1fr; gap: 26px; } .lead { text-wrap: balance; } .fine { line-height: 1.35; } .fine { font-size: 12px; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<script>location.replace('/' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=/">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 777 123"><path d="M642.814 96.8053C636.243 96.8053 630.279 96.1356 624.922 94.7963C619.564 93.4989 615.295 91.5946 612.115 89.0835C608.976 86.5723 607.406 83.5798 607.406 80.1061C607.406 76.423 608.536 73.3678 610.796 70.9403C613.056 68.5129 616.049 66.5877 619.774 65.1647C623.499 63.7835 627.747 62.8209 632.518 62.2768C637.331 61.6909 642.27 61.3979 647.334 61.3979C653.402 61.3979 659.241 61.4816 664.849 61.649C670.457 61.7746 675.522 61.9629 680.042 62.214C684.604 62.4652 688.287 62.7581 691.091 63.0929V49.4699C691.091 42.8572 689.186 38.1697 685.378 35.4074C683.453 34.0263 680.962 33.0218 677.907 32.394C674.894 31.7662 671.336 31.4523 667.235 31.4523C661.124 31.4523 655.39 31.6197 650.033 31.9546C658.027 31.9546 664.451 33.0637 669.306 35.2818C674.161 37.4582 676.589 40.3669 676.589 44.0081C676.589 46.7704 675.291 49.0932 672.696 50.9766C670.102 52.86 666.607 54.283 662.212 55.2456C657.818 56.1663 652.921 56.6267 647.522 56.6267C643.797 56.6267 640.24 56.271 636.85 55.5595C633.501 54.848 630.53 53.8644 627.935 52.6089C625.34 51.3951 623.268 49.9512 621.72 48.2771C620.213 46.5611 619.46 44.7196 619.46 42.7525C619.46 39.6973 621.197 37.0606 624.671 34.8424C628.144 32.6242 632.581 30.8245 637.98 29.4434C643.211 28.1041 648.882 27.0996 654.993 26.43C661.145 25.7604 667.507 25.4255 674.078 25.4255C682.867 25.4255 691.53 25.572 700.068 25.865C708.648 26.158 716.788 27.1415 724.489 28.8156C731.646 30.3642 737.484 32.8962 742.005 36.4119C746.525 39.8856 748.785 44.6778 748.785 50.7883V65.7924C748.785 69.6847 749.036 72.8237 749.538 75.2093C750.082 77.5949 750.814 79.4573 751.735 80.7966C752.656 82.0941 753.744 82.973 755 83.4333C756.255 83.8937 757.595 84.1239 759.018 84.1239C761.654 84.1239 763.956 83.0567 765.923 80.9222C767.89 78.7877 768.958 75.6906 769.125 71.6309H776.219C776.219 77.6577 774.859 82.3033 772.138 85.5678C769.418 88.8323 766.216 91.197 762.533 92.6619C758.097 94.4615 753.263 95.5916 748.031 96.0519C742.842 96.5542 737.275 96.8053 731.332 96.8053C721.831 96.8053 713.859 96.2403 707.413 95.1102C701.01 93.9802 696.469 91.2598 693.79 86.949C692.032 88.1627 689.793 89.3555 687.073 90.5274C684.394 91.6574 681.046 92.7037 677.028 93.6663C672.968 94.5871 668.135 95.3404 662.526 95.9264C656.918 96.5123 650.347 96.8053 642.814 96.8053ZM673.387 85.0656C675.814 85.0656 678.577 84.9191 681.674 84.6262C684.813 84.3332 688.161 83.4543 691.719 81.9894C691.3 80.3572 691.091 78.3064 691.091 75.8371V69.1197C689.291 69.036 687.47 68.9942 685.629 68.9942C683.787 68.9523 682.009 68.9314 680.293 68.9314C677.447 68.9314 674.936 69.036 672.759 69.2453C670.625 69.4546 668.825 69.8522 667.36 70.4381C664.431 71.6937 662.966 73.8909 662.966 77.0299C662.966 78.704 663.719 80.4618 665.226 82.3033C666.774 84.1448 669.495 85.0656 673.387 85.0656Z"/>
-<path d="M428.23 122.984V117.083C431.872 116.957 435.199 116.602 438.212 116.016C443.988 114.886 448.32 112.437 451.208 108.671C452.672 106.703 453.865 104.297 454.786 101.451C455.665 98.5631 456.293 95.1312 456.669 91.1552C457.088 87.1792 457.297 82.5754 457.297 77.3438C457.297 74.6652 457.234 72.175 457.109 69.8731C456.983 67.5293 456.816 65.353 456.607 63.3441C455.602 55.4339 453.572 49.5745 450.517 45.7659C448.968 43.8407 447.127 42.3131 444.992 41.1831C442.816 40.0531 440.326 39.2578 437.522 38.7975C434.759 38.3371 431.662 38.1069 428.23 38.1069V32.2057L512.48 26.5556V34.9679C514.238 33.6287 516.309 32.394 518.695 31.264C521.122 30.0921 523.927 29.0667 527.107 28.1878C530.288 27.3508 533.888 26.6811 537.905 26.1789C541.965 25.6767 546.506 25.4255 551.528 25.4255C560.694 25.4255 568.395 26.3044 574.631 28.0623C580.909 29.8201 585.931 32.2685 589.698 35.4074C593.465 38.5045 596.164 42.1457 597.797 46.3309C599.471 50.4744 600.308 54.9735 600.308 59.8284C600.308 65.9808 599.073 71.3589 596.604 75.9626C594.135 80.5664 590.723 84.4169 586.371 87.514C582.018 90.5692 576.891 92.8711 570.99 94.4197C565.089 96.0101 558.727 96.8053 551.905 96.8053C544.958 96.8053 537.926 96.031 530.811 94.4825C523.696 92.9339 517.586 90.7576 512.48 87.9534V93.478C512.48 98.9188 513.422 103.313 515.305 106.662C517.23 110.052 520.516 112.563 525.161 114.195C529.849 115.827 536.336 116.79 544.623 117.083V122.984L428.23 122.984ZM528.551 86.7606C531.9 86.7606 534.327 84.668 535.834 80.4827C537.299 76.2975 538.031 69.9149 538.031 61.3351C538.031 57.4428 537.864 53.9691 537.529 50.9138C537.236 47.8167 536.692 45.2009 535.896 43.0664C534.264 38.6719 531.565 36.4746 527.798 36.4746C524.575 36.4746 521.604 37.2071 518.883 38.6719C516.205 40.1368 514.07 42.0411 512.48 44.3848V79.1016C515.368 81.7383 518.235 83.6845 521.081 84.94C523.968 86.1538 526.459 86.7606 528.551 86.7606Z"/>
-<path d="M354.585 96.8053C339.518 96.8053 326.314 95.5079 314.972 92.913C303.671 90.3181 294.882 86.384 288.604 81.1106C282.326 75.8371 279.188 69.1825 279.188 61.1468C279.188 55.0782 280.987 49.7838 284.586 45.2637C288.228 40.7437 293.355 37.0188 299.967 34.0891C306.58 31.1175 314.511 28.9203 323.761 27.4973C333.01 26.0743 343.285 25.3628 354.585 25.3628C365.843 25.3628 376.118 26.0743 385.41 27.4973C394.701 28.9203 402.632 31.1175 409.203 34.0891C415.816 37.0188 420.922 40.7437 424.521 45.2637C428.12 49.7838 429.92 55.0782 429.92 61.1468C429.92 67.1736 428.12 72.4261 424.521 76.9044C420.922 81.3408 415.816 85.0447 409.203 88.0163C402.632 90.9459 394.701 93.1432 385.41 94.608C376.118 96.0729 365.843 96.8053 354.585 96.8053ZM354.585 90.2135C356.552 90.2135 358.31 89.4392 359.859 87.8907C361.449 86.3003 362.809 84.1658 363.939 81.4872C366.199 76.0464 367.329 69.2663 367.329 61.1468C367.329 52.9437 366.199 46.1008 363.939 40.6181C362.809 37.9395 361.449 35.805 359.859 34.2146C358.31 32.6242 356.552 31.829 354.585 31.829C352.576 31.829 350.776 32.6242 349.186 34.2146C347.638 35.805 346.319 37.9395 345.231 40.6181C344.101 43.2967 343.243 46.4147 342.657 49.9722C342.071 53.4878 341.778 57.2127 341.778 61.1468C341.778 65.0391 342.071 68.7431 342.657 72.2587C343.243 75.7743 344.101 78.8505 345.231 81.4872C346.319 84.1658 347.638 86.3003 349.186 87.8907C350.776 89.4392 352.576 90.2135 354.585 90.2135Z"/>
-<path d="M124.307 93.9802V88.079C131.798 87.786 137.658 86.5932 141.885 84.5006C146.112 82.3661 149.083 79.3946 150.799 75.586C152.515 71.7355 153.373 67.0899 153.373 61.649C153.373 53.2785 151.113 47.2517 146.593 43.5687C142.115 39.8856 134.686 38.0441 124.307 38.0441V32.1429L208.556 26.4928V35.7841C213.285 32.4777 219.04 29.9247 225.82 28.125C232.6 26.3254 239.276 25.4255 245.847 25.4255C251.037 25.4255 255.515 25.865 259.282 26.7439C263.09 27.6228 266.25 28.8575 268.761 30.4479C273.616 33.6287 276.044 38.0441 276.044 43.6942C276.044 48.0051 273.595 51.7718 268.698 54.9945C266.313 56.543 263.362 57.8195 259.847 58.824C256.373 59.7866 252.397 60.2679 247.919 60.2679C239.883 60.2679 233.396 59.0542 228.457 56.6267C223.56 54.283 221.112 51.1649 221.112 47.2726C221.112 44.2592 222.242 41.7899 224.502 39.8647C226.804 37.9395 229.671 36.4956 233.103 35.533C236.535 34.5703 239.967 34.0681 243.398 34.0263C235.823 34.0263 229.378 34.7168 224.062 36.098C218.789 37.4373 213.62 39.6554 208.556 42.7525V61.084C208.556 67.069 209.54 72.0076 211.507 75.8999C213.474 79.7503 216.78 82.6591 221.426 84.6262C226.071 86.5932 232.391 87.7442 240.385 88.079V93.9802L124.307 93.9802Z"/>
-<path d="M68.743 96.8052C66.2737 96.8052 63.8463 96.7634 61.4607 96.6797C59.0751 96.596 56.7732 96.4704 54.555 96.303C50.0767 95.9682 45.9333 95.3613 42.1247 94.4824C38.3161 93.6454 34.8633 92.4526 31.7662 90.904C28.7109 89.3136 26.0742 87.3047 23.856 84.8772C21.6797 82.4079 20.0056 79.4364 18.8337 75.9626C17.6618 72.4888 17.0759 68.3663 17.0759 63.5951L17.0759 36.9141H0L0 31.0128C7.57533 31.0128 14.8786 30.385 21.9099 29.1295C28.983 27.8739 35.3864 25.9905 41.1203 23.4794C46.9796 20.9263 51.8136 17.7037 55.6222 13.8114C59.4308 9.87723 61.7118 5.27344 62.4651 0L75.7743 0V28.2506L115.137 28.2506V36.9141L75.7743 36.9141V56.5011C75.7743 62.2349 76.0254 67.1108 76.5276 71.1286C77.0299 75.1046 77.9297 78.3273 79.2271 80.7966C81.7383 85.5678 86.5095 87.9534 93.5407 87.9534C97.3912 87.9534 101.032 87.4302 104.464 86.3839C107.896 85.3376 110.7 83.517 112.877 80.9221C115.053 78.3273 116.141 74.728 116.141 70.1242H123.737C123.737 74.5187 122.942 78.3482 121.352 81.6127C119.761 84.8772 116.957 87.6395 112.939 89.8996C110.219 91.4062 106.85 92.6618 102.832 93.6663C98.7723 94.7126 93.9174 95.4869 88.2673 95.9891C82.659 96.5332 76.1509 96.8052 68.743 96.8052Z"/></symbol></svg>
-<div class="wrap">
-<header class="side">
-  <h1 class="xl"><svg viewBox="0 0 777 123" role="img" aria-label="Tropa"><use href="#logo"/></svg><br><span>Журнал о&nbsp;тех, кто уехал.</span><span>Первый выпуск о&nbsp;том, что такое российская культура дизайна.</span></h1>
-  <div class="two">
-    <p><span>Герои выпуска</span><span><a href="#h1">Свят Вишняков</a></span><span><a href="#h2">Таня Егошина</a></span><span><a href="#h3">Паша Рипли</a></span><span><a href="#h4">Наташа Климчук</a></span><span><a href="#h5">Виталик Рынский</a></span></p>
-    <p><span>Главный редактор<br><a href="https://eessoo.co/" target="_blank" rel="noopener">Елена Сахарова</a></span><span>Редактор выпуска<br><a href="https://t.me/copyraptor" target="_blank" rel="noopener">Наташа Данилина</a></span><span>Автор обложки<br><a href="https://kristinarazumova.com/" target="_blank" rel="noopener">Кристина Разумова</a></span></p>
-  </div>
-  <p class="lead">После 2022&nbsp;года российские дизайнеры оказались в&nbsp;разных странах и&nbsp;культурных контекстах. Как российская школа дизайна проявляется в&nbsp;их&nbsp;работе? Что они привносят в&nbsp;международную среду, а&nbsp;что перенимают у&nbsp;неё? Пять разговоров о&nbsp;дизайне, культурной идентичности и&nbsp;своём месте в&nbsp;профессии.</p>
-  <p class="xl"><a href="tropa-issue-01.pdf" target="_blank" data-goatcounter-click="read-online" data-goatcounter-title="Читать в браузере" rel="noopener">Читайте в&nbsp;браузере</a><br>или скачайте выпуск<br><a href="tropa-issue-01.pdf" download data-goatcounter-click="download-pdf" data-goatcounter-title="Скачать PDF">PDF</a>, <a href="tropa-issue-01.epub" download data-goatcounter-click="download-epub" data-goatcounter-title="Скачать EPUB">EPUB</a>, <a href="tropa-issue-01.fb2" download data-goatcounter-click="download-fb2" data-goatcounter-title="Скачать FB2">FB2</a></p>
-  <div class="foot">
-  <p class="lead mail">Пишите нам, если есть вопросы, замечания или&nbsp;история, которой хочется поделиться.<br><a href="mailto:editor@tropa.media?subject=%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D1%83&amp;body=%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%D1%8F%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%2C%0A%0A">editor@tropa.media</a><br>Поддержать проект: <a href="https://t.tb.ru/pm_short/9hEudMDBCbW" data-goatcounter-click="support-russia" data-goatcounter-title="Поддержать из России" target="_blank" rel="noopener">из&nbsp;России</a>, <a href="https://ko-fi.com/tropamedia" data-goatcounter-click="support-abroad" data-goatcounter-title="Поддержать из другой страны" target="_blank" rel="noopener">из&nbsp;другой страны</a></p>
-  <p class="lead mail"><a href="https://www.instagram.com/tropa.media/" data-goatcounter-click="instagram" data-goatcounter-title="Instagram" target="_blank" rel="noopener">Instagram</a></p>
-  <p class="fine">© TROPA, 2026. Все права защищены.</p>
-  </div>
-</header>
-<main class="feed">
-<figure>
-  <div class="panel mag">
-  <div class="stage" id="stage" role="img" aria-label="Журнал Tropa, Issue 01. Можно покрутить">
-    <div class="book" id="book">
-      <div class="front"></div><div class="back"></div>
-      <div class="spine"><svg class="sp-logo" viewBox="0 0 777 123" aria-hidden="true"><use href="#logo"/></svg><span class="sp-mid"><b>(</b>Журнал о тех, кто уехал<b>)</b></span><span class="sp-iss">Issue 01</span><span class="sp-num">01<br>2026</span></div>
-      <div class="edge"></div>
-    </div>
-  </div>
-  </div>
-  <figcaption><b>Tropa, Issue 01</b><br>Российская культура дизайна: input/output<br>Зима 2026</figcaption>
-</figure>
-<figure id="h1">
-  <div class="panel pile" data-p="6,7,13,15,14,25" role="img" aria-label="Страницы интервью: Свят Вишняков"></div>
-  <figcaption><b>Свят Вишняков</b><br>«Ничего себе, какой я был смелый»<br>Арт-директор и дизайнер, Лондон</figcaption>
-</figure>
-<figure id="h2">
-  <div class="panel pile" data-p="27,28,37,30,44,46" role="img" aria-label="Страницы интервью: Таня Егошина"></div>
-  <figcaption><b>Таня Егошина</b><br>«Я лошадь, бегущая против стада»<br>Дизайнер и художница, Милан</figcaption>
-</figure>
-<figure id="h3">
-  <div class="panel pile" data-p="56,57,65,69,61,83" role="img" aria-label="Страницы интервью: Паша Рипли"></div>
-  <figcaption><b>Паша Рипли</b><br>«Недостаточно просто взять и появиться из коробки»<br>Дизайнер и художник, Лиссабон</figcaption>
-</figure>
-<figure id="h4">
-  <div class="panel pile" data-p="88,89,92,99,111,121" role="img" aria-label="Страницы интервью: Наташа Климчук"></div>
-  <figcaption><b>Наташа Климчук</b><br>«Если у меня и есть какая-то роль в российском дизайне, то я скорее архиватор»<br>Продюсер и режиссёр, Милан</figcaption>
-</figure>
-<figure id="h5">
-  <div class="panel pile" data-p="130,131,142,135,144,150" role="img" aria-label="Страницы интервью: Виталик Рынский"></div>
-  <figcaption><b>Виталик Рынский</b><br>«Я никогда не чувствовал себя таким русским, как на Кипре»<br>Дизайн-директор, Москва</figcaption>
-</figure>
-</main>
-</div>
-
-<script>
-{ // журнал: постоит обложкой, сделает плавный оборот; можно крутить мышкой или пальцем
-  const $ = s => document.querySelector(s);
-  const stage = $('#stage'), book = $('#book');
-  const face = { front: $('.front'), back: $('.back'), edge: $('.edge'), spine: $('.spine') };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cols = '#524f2c #fbfaf7 #efede7 #fbfaf7 #161616 #fbfaf7 #efede7 #fbfaf7 #9db4cf #fbfaf7 #efede7 #342521 #fbfaf7 #efede7 #fbfaf7 #b9722b #fbfaf7 #efede7 #fbfaf7 #161616'.split(' ');
-  face.edge.style.background = `linear-gradient(90deg, ${cols.map((c, k) => `${c} ${k * 5}% ${k * 5 + 5}%`).join(', ')})`;
-  let angle = 0, vel = 0, drag = null, spin = null, seen = true, next = performance.now() + 3000;
-  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(stage);
-  const lit = (x, z) => `brightness(${(.8 + .2 * Math.max(0, x * -.45 + z * .89)).toFixed(3)})`;
-  const inout = p => p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2, out = p => 1 - (1 - p) ** 2.4;
-  function render() {
-    const r = angle * Math.PI / 180, s = Math.sin(r), c = Math.cos(r);
-    book.style.transform = `rotateY(${angle}deg)`;
-    face.front.style.filter = lit(s, c); face.back.style.filter = lit(-s, -c);
-    face.edge.style.filter = lit(c, -s); face.spine.style.filter = lit(-c, s);
-  }
-  const go = (to, ms, ease) => { spin = { from: angle, to, ms, ease, t0: performance.now() }; };
-  function frame(t) {
-    if (seen) {
-      if (spin) {
-        const p = Math.min(1, Math.max(0, (t - spin.t0) / spin.ms));
-        angle = spin.from + (spin.to - spin.from) * spin.ease(p);
-        if (p === 1) { spin = null; next = t + 5000; }
-      } else if (!drag && !reduce && t > next) go(Math.round(angle / 360) * 360 + 360, 9000, inout);
-      render();
-    }
-    requestAnimationFrame(frame);
-  }
-  render(); requestAnimationFrame(frame);
-  stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, t: performance.now() }; vel = 0; spin = null; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const now = performance.now(), dx = e.clientX - drag.x, dt = Math.max(.008, (now - drag.t) / 1000);
-    angle += dx * .5; vel = vel * .6 + (dx * .5 / dt) * .4; drag.x = e.clientX; drag.t = now;
-  });
-  const release = () => {
-    if (!drag) return;
-    if (performance.now() - drag.t > 120) vel = 0;
-    drag = null; stage.classList.remove('drag');
-    const to = (vel < 0 ? Math.floor : Math.ceil)((angle + vel * .6) / 360) * 360;
-    go(to, 1200 + Math.min(5000, Math.abs(to - angle) * 12), out);
-  };
-  stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release);
-}
-
-{ // полосы ложатся стопкой, пока блок виден; клик кладёт следующую
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pos = [[0, 0, 0], [7, -3, 4], [-8, 2, -5], [5, 4, 7], [-5, -4, -3], [2, 3, 3]];
-  for (const el of document.querySelectorAll('.pile')) {
-    let n = 0, z = 1, timer = null, imgs = null;
-    const put = () => { const m = imgs[n % imgs.length]; if (!m.complete) return; const [x, y, r] = pos[n % pos.length];
-      m.style.cssText = `--x:${x * 2}%;--y:${y}%;--r:${r}deg;z-index:${z++}`; m.classList.add('on'); n++; };
-    const make = () => { if (imgs) return; imgs = el.dataset.p.split(',').map(p => { const m = new Image(); m.alt = ''; m.src = `pages/${p}.webp?3`; el.append(m); return m; }); imgs[0].decode().then(put, put); };
-    new IntersectionObserver(e => { if (e[0].isIntersecting) make(); }, { rootMargin: '100% 0px' }).observe(el);
-    new IntersectionObserver(e => { clearInterval(timer); if (e[0].isIntersecting && !still) timer = setInterval(put, 1300); }, { threshold: .4 }).observe(el);
-    el.addEventListener('click', () => { if (imgs) put(); });
-  }
-}
-</script>
-<script data-goatcounter="https://tropa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body>
+<body><p><a href="/">Tropa, первый выпуск</a></p></body>
 </html>
